@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="cosmos">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>// Don Pedro — Poemario &amp; Rincón Literario</title>
+  <meta name="description" content="Poemario interactivo con las 77 obras íntegras de Don Pedro. Soliloquios de madrugada, lluvia, Luna, música y versos desde Perú." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#090d1a" />
+
+  <!-- Tipografías Editoriales, Geométricas y Código -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon SVG // DP -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1022'/%3E%3Ctext x='10' y='43' font-family='monospace' font-weight='bold' font-size='28' fill='%2378b865'%3E//%3C/text%3E%3Ctext x='36' y='43' font-family='Georgia,serif' font-weight='bold' font-size='24' fill='%23f3e8ff'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Lienzo Atmosférico (Noche Lunar / Lluvia Nocturna / Sol de Ica) -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navegación Principal Glassmorphism -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="brand-home" aria-label="Ir al inicio de Don Pedro">
+        <span class="brand-mark"><span class="slash">//</span> Don Pedro</span>
+        <span class="brand-badge">POEMARIO</span>
+      </a>
+
+      <nav class="main-nav" id="nav-drawer" aria-label="Navegación principal">
+        <a href="#universo" class="nav-link">Constelaciones</a>
+        <a href="#antologia" class="nav-link">Antología <span class="nav-pill">77</span></a>
+        <a href="#sonora" class="nav-link">Sala Sonora <span class="nav-pill">49</span></a>
+        <a href="#adn" class="nav-link">ADN &amp; Bitácora</a>
+        <a href="#autor" class="nav-link">Sobre Don Pedro</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Selector de Atmósfera -->
+        <div class="theme-switcher" role="group" aria-label="Cambiar atmósfera visual">
+          <button type="button" class="theme-btn active" data-set-theme="cosmos" title="Noche Lunar &amp; Estrellas">
+            <span aria-hidden="true">☾</span>
+            <span class="sr-only">Cosmos</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="lluvia" title="Lluvia &amp; Té de Madrugada">
+            <span aria-hidden="true">🌧</span>
+            <span class="sr-only">Lluvia</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="pergamino" title="Cuaderno &amp; Sol de Ica (Modo Claro)">
+            <span aria-hidden="true">☀</span>
+            <span class="sr-only">Pergamino</span>
+          </button>
+        </div>
+
+        <!-- Sintetizador Ambiental Web Audio (Piano Suave + Lluvia) -->
+        <button type="button" class="action-chip" id="btn-ambient-audio" title="Activar sonido ambiental de lluvia suave y piano contemplativo">
+          <span class="audio-dot" aria-hidden="true"></span>
+          <span id="ambient-label">Ambiente</span>
+        </button>
+
+        <!-- Poema al Azar -->
+        <button type="button" class="action-chip accent" id="btn-random-poem" title="Abrir un poema al azar del archivo">
+          <span>✦ Azar</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="btn-mobile-menu" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================== -->
+    <!-- HERO: IDENTIDAD POÉTICA Y CREATIVA                                 -->
+    <!-- ================================================================== -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>POEMARIO &amp; RINCÓN LITERARIO</span>
+            </span>
+            <span class="location-tag">Ica · Perú · 02:00 hrs</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="code-slash">//</span> Don Pedro
+          </h1>
+          <p class="hero-author-name">
+            Poeta de madrugada <span class="sep">·</span> <span class="motto">«Entendemos que vivir… es Ser Recuerdo.»</span>
+          </p>
+
+          <p class="hero-lead">
+            Versos escritos como comentarios al margen del código de la vida: entre cuadernos a lápiz antes de las cinco de la mañana, notas en la combi escuchando el piano de <strong>Yiruma</strong>, conversaciones con la <strong>Luna</strong>, tardes de lluvia con té caliente y el eterno sol de <strong>Ica</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#antologia" class="btn btn-primary">Explorar los 77 Poemas</a>
+            <button type="button" class="btn btn-glass" id="btn-open-featured">
+              Último poema: <span class="mono-inline" id="latest-poem-btn-title">// DIOS A NUESTRA CONVENIENCIA</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-toggle-oracle">
+              ¿Qué necesitas leer hoy?
+            </button>
+          </div>
+
+          <!-- Oráculo Emocional Desplegable -->
+          <div class="oracle-box hidden" id="oracle-box" aria-live="polite">
+            <div class="oracle-header">
+              <span class="mono-tag">// BRÚJULA DEL LECTOR</span>
+              <p>Elige el estado de tu alma hoy y Don Pedro te abrirá un poema exacto:</p>
+            </div>
+            <div class="oracle-buttons">
+              <button type="button" class="oracle-chip" data-mood="calma">🌧 Día gris o de lluvia</button>
+              <button type="button" class="oracle-chip" data-mood="filosofia">✦ Cuestionar la vida y Dios</button>
+              <button type="button" class="oracle-chip" data-mood="nostalgia">☾ Extraño a alguien</button>
+              <button type="button" class="oracle-chip" data-mood="impulso">🔥 Necesito impulso y fe</button>
+              <button type="button" class="oracle-chip" data-mood="amor">🍯 Ternura y ojos miel</button>
+              <button type="button" class="oracle-chip" data-mood="sorpresa">🎲 Sorpréndeme (rsrsrs)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Derecha: Retrato + Escaparate de Versos Vivos -->
+        <div class="hero-showcase">
+          <div class="portrait-card glass-panel">
+            <div class="portrait-top">
+              <div class="avatar-wrap">
+                <img
+                  id="hero-avatar"
+                  src="https://www.poemas-del-alma.com/blog/wp-content/uploads/2025/10/userphoto/d5936e4.png"
+                  alt="Retrato de Don Pedro"
+                  class="avatar-img"
+                />
+                <div class="avatar-fallback" aria-hidden="true">DP</div>
+              </div>
+              <div class="portrait-meta">
+                <span class="mono-tag">// VOZ POÉTICA</span>
+                <h2>Don Pedro</h2>
+                <p>Soliloquios, Cartas &amp; Versos · Perú</p>
+              </div>
+            </div>
+
+            <blockquote class="quote-carousel" id="hero-quote-box">
+              <p class="quote-verse" id="hero-quote-text">
+                «Y al saber que solo estamos de paso,
+                entendemos que vivir… es Ser Recuerdo.»
+              </p>
+              <footer class="quote-footer">
+                <button type="button" class="quote-poem-link" id="hero-quote-source" data-poem-id="839346">
+                  // SER HUMANO ↗
+                </button>
+                <div class="quote-nav">
+                  <button type="button" id="btn-prev-quote" aria-label="Cita anterior">‹</button>
+                  <button type="button" id="btn-next-quote" aria-label="Siguiente cita">›</button>
+                </div>
+              </footer>
+            </blockquote>
+
+            <div class="stats-grid" id="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">77</span>
+                <span class="stat-label">Poemas íntegros</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">49</span>
+                <span class="stat-label">Con canción</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">1.003+</span>
+                <span class="stat-label">Lecturas</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">284</span>
+                <span class="stat-label">Favoritos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN 1: CONSTELACIONES TEMÁTICAS                                -->
+    <!-- ================================================================== -->
+    <section class="section" id="universo">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">// 01 · MAPA DE SU ESCRITURA</span>
+          <h2 class="section-title">Seis Constelaciones del Alma</h2>
+          <p class="section-desc">
+            De qué habla Don Pedro cuando escribe: rutas curadas a partir de sus motivos recurrentes, soliloquios filosóficos, cartas no entregadas y despertares. Haz clic en cualquier constelación para filtrar el poemario o abrir una obra.
+          </p>
+        </div>
+
+        <div class="constellations-grid" id="constellations-grid">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN 2: ANTOLOGÍA COMPLETA (LOS 77 POEMAS)                      -->
+    <!-- ================================================================== -->
+    <section class="section section-alt" id="antologia">
+      <div class="container">
+        <div class="section-head split-head">
+          <div>
+            <span class="mono-tag">// 02 · ARCHIVO ÍNTEGRO (2024 – 2026)</span>
+            <h2 class="section-title">Antología Completa</h2>
+            <p class="section-desc">
+              Las 77 obras publicadas por Don Pedro conservando su estructura estrófica original, fechas reales de escritura en cuaderno/notas, música asociada y comentarios de autor.
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="btn-small" id="btn-download-manuscript" title="Descargar libro completo con las 77 obras en formato Markdown">
+              ⬇ Descargar Manuscrito (77 obras)
+            </button>
+            <div class="view-switcher" role="group" aria-label="Modo de visualización">
+              <button type="button" class="view-btn active" id="view-grid" title="Vista de tarjetas editoriales">Tarjetas</button>
+              <button type="button" class="view-btn" id="view-index" title="Vista de índice de libro numerado">Índice de Libro</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner cuando hay una Constelación o Motivo activo -->
+        <div class="active-filter-banner hidden" id="active-constellation-banner">
+          <div class="banner-text" id="active-banner-text"></div>
+          <button type="button" class="btn-small" id="btn-clear-constellation">Ver los 77 poemas ✕</button>
+        </div>
+
+        <!-- Controles de Búsqueda, Categoría, Época y Filtros Especiales -->
+        <div class="catalog-controls glass-panel">
+          <div class="search-sort-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Buscar por título, verso o palabra (ej. luna, lluvia, miel, Yiruma, Ica, Dios, junio)..."
+                aria-label="Buscar en los 77 poemas"
+              />
+              <button type="button" class="clear-search hidden" id="btn-clear-search" aria-label="Limpiar búsqueda">✕</button>
+            </div>
+
+            <div class="sort-box">
+              <label for="sort-select" class="sr-only">Ordenar poemas</label>
+              <select id="sort-select">
+                <option value="newest">Publicación: más recientes</option>
+                <option value="oldest">Publicación: primeros en el blog</option>
+                <option value="written-asc">Escritura real: 2024 → 2026</option>
+                <option value="written-desc">Escritura real: más recientes</option>
+                <option value="popular">Más leídos y favoritos</option>
+                <option value="title">Título (A – Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chips-group" id="category-chips" aria-label="Filtrar por categoría">
+            <!-- Chips de categoría generados con conteo exacto -->
+          </div>
+
+          <div class="subfilters-row">
+            <div class="era-chips" id="era-chips" role="group" aria-label="Época de escritura">
+              <button type="button" class="era-chip active" data-era="all">Todas las etapas</button>
+              <button type="button" class="era-chip" data-era="2024">2024 · El Valle</button>
+              <button type="button" class="era-chip" data-era="2025">2025 · Búsqueda</button>
+              <button type="button" class="era-chip" data-era="2026">2026 · Plenitud</button>
+            </div>
+
+            <div class="toggle-filters">
+              <label class="CheckChip">
+                <input type="checkbox" id="filter-music" />
+                <span>♪ Con canción (49)</span>
+              </label>
+              <label class="CheckChip">
+                <input type="checkbox" id="filter-notes" />
+                <span>✎ Con nota de autor</span>
+              </label>
+              <label class="CheckChip">
+                <input type="checkbox" id="filter-saved" />
+                <span>♥ Guardados (<span id="saved-count">0</span>)</span>
+              </label>
+              <label class="CheckChip">
+                <input type="checkbox" id="filter-adult" checked />
+                <span>Incluir +18</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="results-summary" class="mono-small">Mostrando 77 de 77 poemas</span>
+            <button type="button" class="link-reset hidden" id="btn-reset-filters">Restablecer todos los filtros</button>
+          </div>
+        </div>
+
+        <!-- Contenedor de Poemas (Tarjetas o Índice de Libro) -->
+        <div id="poems-container" class="poems-grid" aria-live="polite">
+          <!-- Renderizado por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN 3: SALA SONORA (LA COMBI, EL PIANO Y LA MEDIANOCHE)        -->
+    <!-- ================================================================== -->
+    <section class="section" id="sonora">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">// 03 · LA MÚSICA DETRÁS DEL VERSO</span>
+          <h2 class="section-title">Sala Sonora: 49 Poemas Musicalizados</h2>
+          <p class="section-desc">
+            Para Don Pedro la poesía se escucha tanto como se lee: desde las piezas de piano de <strong>Yiruma</strong> rumbo al trabajo hasta <strong>Keane</strong>, <strong>Jeanette</strong>, el grupo <strong>A.N.JELL</strong> y <strong>Julio Iglesias</strong>. Explora la rocola poética y escucha las canciones elegidas por el autor para acompañar cada texto.
+          </p>
+        </div>
+
+        <!-- Hitos musicales mencionados explícitamente por Don Pedro -->
+        <div class="music-highlights">
+          <button type="button" class="music-pill-card glass-panel" data-jukebox-poem="845938">
+            <span class="mp-tag">Pianista Favorito</span>
+            <h3>Yiruma · Ruta en Combi</h3>
+            <p>«Escrito mientras iba en una combi hacia mi trabajo... mientras escuchaba a Yiruma.»</p>
+            <span class="mp-poem">// HOJAS CAYENDO →</span>
+          </button>
+
+          <button type="button" class="music-pill-card glass-panel" data-jukebox-poem="847339">
+            <span class="mp-tag">Trilogía Romántica</span>
+            <h3>Jeanette · A.N.JELL · Julio Iglesias</h3>
+            <p>Tres estrofas dedicadas a las voces que desvelan sus noches románticas.</p>
+            <span class="mp-poem">// CULPA MÍA →</span>
+          </button>
+
+          <button type="button" class="music-pill-card glass-panel" data-jukebox-poem="848982">
+            <span class="mp-tag">Rock Alternativo &amp; Fe</span>
+            <h3>Keane · Semilla Interior</h3>
+            <p>Melodía contemplativa elegida para acompañar su reflexión sobre el corazón fértil.</p>
+            <span class="mp-poem">// CONOCIMIENTO SEMPITERNO →</span>
+          </button>
+
+          <button type="button" class="music-pill-card glass-panel" id="latest-music-card" data-jukebox-poem="849397">
+            <span class="mp-tag">Último Poema</span>
+            <h3>Publicación Más Reciente</h3>
+            <p>La entrega más reciente de Don Pedro junto a la canción que eligió para acompañarla.</p>
+            <span class="mp-poem" id="latest-music-title">// DIOS A NUESTRA CONVENIENCIA →</span>
+          </button>
+        </div>
+
+        <!-- Escenario Interactivo Jukebox -->
+        <div class="jukebox-stage glass-panel" id="jukebox-stage">
+          <div class="jukebox-player-col">
+            <div class="jukebox-media" id="jukebox-media">
+              <!-- Cargado dinámicamente -->
+            </div>
+            <div class="jukebox-controls">
+              <button type="button" class="btn-small" id="btn-jukebox-prev">‹ Anterior</button>
+              <button type="button" class="btn-small" id="btn-jukebox-random">✦ Canción aleatoria</button>
+              <button type="button" class="btn-small" id="btn-jukebox-next">Siguiente ›</button>
+            </div>
+          </div>
+
+          <div class="jukebox-poem-col">
+            <div class="jukebox-meta-top">
+              <span class="mono-tag" id="jukebox-index-tag">PISTA 01 / 49</span>
+              <span class="cat-badge" id="jukebox-category">Triste</span>
+            </div>
+            <h3 class="jukebox-title" id="jukebox-title">// YO LO SÉ</h3>
+            <p class="jukebox-date mono-small" id="jukebox-date"></p>
+            <div class="jukebox-excerpt" id="jukebox-verses"></div>
+            <div class="jukebox-actions">
+              <button type="button" class="btn btn-primary" id="btn-jukebox-open-poem">Abrir poema completo y métrica</button>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-glass" id="jukebox-yt-external">
+                Abrir en YouTube ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector Horizontal de las 49 pistas -->
+        <div class="tracks-strip" id="musical-poems-strip" aria-label="Lista de los 49 poemas con música">
+          <!-- Renderizado por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN 4: ADN LITERARIO, LÉXICO Y BITÁCORA NOCTURNA               -->
+    <!-- ================================================================== -->
+    <section class="section section-alt" id="adn">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">// 04 · ESTILO, HÁBITOS E INSPIRACIONES</span>
+          <h2 class="section-title">ADN Literario &amp; Bitácora (2024 – 2026)</h2>
+          <p class="section-desc">
+            Un retrato fiel de sus costumbres de escritura, las palabras que más laten en su obra, su evolución personal hacia la resiliencia y los referentes que nutren su mente.
+          </p>
+        </div>
+
+        <div class="dna-grid">
+          <!-- Nube de Léxico Poético Interactiva -->
+          <div class="dna-card glass-panel">
+            <span class="mono-tag">// LÉXICO RECURRENTE EN SUS 77 OBRAS</span>
+            <h3>Palabras Imán</h3>
+            <p class="dna-sub">Frecuencia real calculada sobre sus versos. Haz clic en cualquier palabra para leer todos los poemas donde aparece:</p>
+            <div class="lexicon-cloud" id="lexicon-cloud">
+              <!-- Calculado dinámicamente sobre los 77 poemas -->
+            </div>
+          </div>
+
+          <!-- Hábitos y Ritmo de Escritura -->
+          <div class="dna-card glass-panel">
+            <span class="mono-tag">// RITUALES DEL AUTOR</span>
+            <h3>Cómo y Cuándo Escribe</h3>
+            <ul class="rituals-list">
+              <li>
+                <span class="ritual-time">02:00 – 05:00</span>
+                <div>
+                  <strong>Vigilia de Escritorio</strong>
+                  <p>Más de 55 poemas fueron publicados pasada la medianoche; en <em>// ERRANTE RUTINA</em> retrata su mesa «con múltiples cuadernos y lápiz en mano» antes de las 5:00 hrs.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ritual-time">// SINTAXIS</span>
+                <div>
+                  <strong>Doble Barra &amp; Sello Horario</strong>
+                  <p>Titula cada obra con <code>//</code> como comentario de código y registra al pie el minuto exacto en que nació el borrador (incluyendo guiños a las <code>11:11 hrs</code>).</p>
+                </div>
+              </li>
+              <li>
+                <span class="ritual-time">VERSO DUAL</span>
+                <div>
+                  <strong>Del Soliloquio Libre al Cuarteto Rimado</strong>
+                  <p>Alterna la confesión filosófica directa y conversacional con cuartetos numerados <code>[I–IV]</code> de rima consonante inspirados en la cadencia de José Ángel Buesa.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ritual-time">RSRSRS</span>
+                <div>
+                  <strong>Cercanía, Autocrítica &amp; Humor</strong>
+                  <p>En sus notas se ríe de sí mismo («Rima forzada again rsrsrs»), saluda siempre desde Perú con calidez y sorprende con guiños como su oda humorística a la pizza.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Línea de Tiempo Vital (2024 → 2026) -->
+        <div class="timeline-panel glass-panel">
+          <span class="mono-tag">// ARCO VITAL DE LOS MANUSCRITOS</span>
+          <h3>De los Cuadernos de 2024 a la Plenitud de 2026</h3>
+          <div class="timeline-steps">
+            <div class="tl-step">
+              <span class="tl-year">Oct – Dic 2024</span>
+              <h4>El Valle y la Catarsis</h4>
+              <p>Primeros textos íntimos guardados en borrador (<em>// DESDÉN HACIA LA VIDA</em>, <em>// LÁGRIMAS</em>, <em>// LLORANDO EN SILENCIO</em>, <em>// DULCE CLAVEL</em>), donde el papel fue salvavidas en días difíciles.</p>
+              <button type="button" class="tl-link" data-filter-era="2024">Explorar escritos de 2024 →</button>
+            </div>
+            <div class="tl-step">
+              <span class="tl-year">Ene – Nov 2025</span>
+              <h4>Búsqueda, Arte &amp; Apertura</h4>
+              <p>Nacen sus manifiestos sobre la identidad creativa (<em>// EL ARTISTA NUNCA MUERE</em>), su homenaje a Buesa, el otoño de <em>// JUNIO</em> y sus primeras publicaciones en Poemas del Alma.</p>
+              <button type="button" class="tl-link" data-filter-era="2025">Explorar escritos de 2025 →</button>
+            </div>
+            <div class="tl-step">
+              <span class="tl-year">Ago – Nov 2026</span>
+              <h4>Racha de 70 Obras &amp; «De Alta»</h4>
+              <p>Publicación diaria constante y madurez luminosa: celebra seguir vivo (<em>// ¡CELÉBRALO!</em>, <em>// UNA VIDA EN MINIATURA</em>), honra a Ica y cuestiona con libertad espiritual.</p>
+              <button type="button" class="tl-link" data-filter-era="2026">Explorar escritos de 2026 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspiraciones y Referentes -->
+        <div class="influences-grid" id="influences-grid">
+          <!-- Renderizado desde DON_PEDRO_PROFILE.influences -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECCIÓN 5: SOBRE DON PEDRO — EL POETA DETRÁS DEL VERSO             -->
+    <!-- ================================================================== -->
+    <section class="section" id="autor">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-tag">// 05 · RETRATO ÍNTIMO DEL AUTOR</span>
+          <h2 class="section-title">Sobre Don Pedro</h2>
+          <p class="section-desc">
+            El universo personal, las confidencias nocturnas y la sensibilidad humana detrás de cada poema.
+          </p>
+        </div>
+
+        <div class="author-portfolio-grid">
+          <!-- Columna Biografía y Esencia Poética -->
+          <div class="bio-card glass-panel">
+            <div class="gomez-brand-banner">
+              <div class="gd-monogram" aria-hidden="true">DP</div>
+              <div>
+                <span class="mono-tag">PLUMA BOHEMIA · PERÚ</span>
+                <h3>// Don Pedro</h3>
+                <p class="gd-motto">«Importa mucho la disposición y no la ausencia.»</p>
+              </div>
+            </div>
+
+            <div class="bio-prose">
+              <p>
+                <strong>Don Pedro</strong> es una voz poética peruana nacida del silencio de la madrugada, los cuadernos escritos a lápiz sobre el escritorio antes de las cinco de la mañana y las notas guardadas en el teléfono rumbo al trabajo mientras suena el piano de <strong>Yiruma</strong>.
+              </p>
+              <p>
+                Como confiesa en <button type="button" class="inline-poem-btn" data-open-poem="844685">// EL ARTISTA NUNCA MUERE</button>, entiende el arte como una mirada capaz de <em>«apreciar los detalles minuciosos de nimiedades y belleza»</em>: una mariposa en el jardín, las hojas secas del otoño, una taza de té mientras llueve o unos inolvidables ojos color miel.
+              </p>
+              <p>
+                Enamorado del mes de <strong>junio</strong> (mes de su cumpleaños y del cuidado de la Tierra), del eterno sol de <strong>Ica</strong> y de la <strong>Luna</strong> como amiga confidente, transita desde la melancolía honesta hasta una convicción luminosa: <em>«La verdadera religión es tratar bien y servir a los demás»</em>.
+              </p>
+            </div>
+
+            <!-- Utilidad Práctica: Biografía lista para su perfil de Poemas del Alma -->
+            <div class="bio-helper-box">
+              <div class="bio-helper-top">
+                <span class="mono-tag">// BIOGRAFÍA LISTA PARA POEMAS DEL ALMA</span>
+                <button type="button" class="btn-small" id="btn-copy-bio">Copiar texto</button>
+              </div>
+              <p id="suggested-bio-text"></p>
+            </div>
+          </div>
+
+          <!-- Columna Señas de Identidad & Espacios Literarios -->
+          <div class="connect-card glass-panel">
+            <span class="mono-tag">// SEÑAS DE IDENTIDAD &amp; COMUNIDAD</span>
+            <h3>El Rincón del Poeta</h3>
+            <p class="dna-sub">
+              Detalles que definen a Don Pedro en su trato cercano con los lectores y enlaces a su espacio literario:
+            </p>
+
+            <ul class="rituals-list" style="margin-bottom: 1.35rem;">
+              <li>
+                <span class="ritual-time">JUNIO</span>
+                <div>
+                  <strong>Otoño &amp; Cumpleaños</strong>
+                  <p>Su estación predilecta de cielos naranjas, brisa fresca y reflexión serena.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ritual-time">LA LUNA</span>
+                <div>
+                  <strong>Amiga Confidente</strong>
+                  <p>Testigo de sus soliloquios nocturnos e inspiración onírica de <em>// TERNURA DE LUNA</em>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ritual-time">SALUDO</span>
+                <div>
+                  <strong>«Un fuerte abrazo, Don Pedro»</strong>
+                  <p>Responde cada comentario con cercanía desde Perú, buen humor (<code>rsrsrs</code>) y gratitud.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="links-grid" id="links-grid">
+              <!-- Enlaces literarios verificados generados por app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-mark"><span class="slash">//</span> Don Pedro</span>
+        <p class="footer-copy">
+          © 2024–2026 <strong>Don Pedro</strong> · Poemario &amp; Archivo Íntimo · Perú.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Volver arriba ↑</a>
+        <a href="#antologia">Antología (77)</a>
+        <a href="https://www.poemas-del-alma.com/blog/usuario-286496" target="_blank" rel="noopener noreferrer">Perfil en Poemas del Alma ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL LECTOR INMERSIVO DE POEMAS + MÉTRICA + POSTAL PNG              -->
+  <!-- ==================================================================== -->
+  <div class="modal-overlay hidden" id="poem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-sheet glass-panel">
+      <!-- Barra superior del lector -->
+      <header class="modal-toolbar">
+        <div class="modal-badges">
+          <span class="mono-tag" id="modal-catalog-num">#01 / 77</span>
+          <span class="cat-badge" id="modal-category">Reflexión</span>
+          <span class="adult-badge hidden" id="modal-adult-badge">+18</span>
+        </div>
+
+        <div class="reader-tools">
+          <button type="button" class="tool-btn" id="btn-font-dec" title="Reducir tamaño de letra">A−</button>
+          <button type="button" class="tool-btn" id="btn-font-inc" title="Aumentar tamaño de letra">A+</button>
+          <button type="button" class="tool-btn" id="btn-toggle-align" title="Alternar alineación centrada o editorial">Centrar</button>
+          <button type="button" class="tool-btn" id="btn-toggle-metrics" title="Ver conteo de sílabas poéticas y estructura">Métrica</button>
+          <button type="button" class="tool-btn" id="btn-modal-save" title="Guardar en tus favoritos locales">♡ Guardar</button>
+          <button type="button" class="tool-btn" id="btn-export-card" title="Descargar postal tipográfica PNG para redes">Postal PNG</button>
+          <button type="button" class="tool-btn" id="btn-copy-poem" title="Copiar poema al portapapeles">Copiar</button>
+          <button type="button" class="tool-btn close-btn" id="btn-close-modal" aria-label="Cerrar lector">✕</button>
+        </div>
+      </header>
+
+      <!-- Cuerpo del Poema -->
+      <div class="modal-body" id="modal-scroll-body">
+        <div class="poem-header-block">
+          <h2 class="poem-display-title" id="modal-title">// YO LO SÉ</h2>
+          <div class="poem-timestamps" id="modal-dates"></div>
+        </div>
+
+        <!-- Resumen Métrico Desplegable -->
+        <div class="metrics-banner hidden" id="modal-metrics-summary"></div>
+
+        <!-- Reproductor Musical del Poema (si posee YouTube) -->
+        <div class="modal-music-box hidden" id="modal-music-box"></div>
+
+        <!-- Versos del Poema -->
+        <div class="poem-verses-stage" id="modal-verses"></div>
+
+        <!-- Nota Marginal del Autor -->
+        <aside class="author-note-box hidden" id="modal-author-note"></aside>
+
+        <!-- Ecos de Lectores y Respuestas de Don Pedro -->
+        <section class="reader-echoes hidden" id="modal-comments"></section>
+      </div>
+
+      <!-- Navegación Inferior del Lector -->
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-glass" id="btn-prev-poem">← Anterior</button>
+        <div class="modal-footer-center">
+          <span class="poem-stats-inline" id="modal-stats"></span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="original-link" id="modal-original-link">
+            Ver en Poemas del Alma ↗
+          </a>
+        </div>
+        <button type="button" class="btn btn-glass" id="btn-next-poem">Siguiente →</button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Datos Íntegros (77 poemas) + Motor de la Aplicación -->
+  <script src="js/poems-1.js"></script>
+  <script src="js/poems-2.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
