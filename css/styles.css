@@ -1,0 +1,2208 @@
+/* ============================================================================
+   // DON PEDRO — ESTILOS EDITORIALES & GLASSMORPHISM NOCTURNO
+   Inspirado en su universo poético (Luna, lluvia, cuadernos y sol de Ica)
+   ============================================================================ */
+
+:root,
+[data-theme="cosmos"] {
+  --bg-base: #070b16;
+  --bg-elevated: #0d1326;
+  --bg-alt: rgba(13, 19, 38, 0.58);
+  --glass-bg: rgba(17, 25, 46, 0.72);
+  --glass-bg-hover: rgba(24, 35, 64, 0.86);
+  --glass-border: rgba(196, 181, 253, 0.16);
+  --glass-border-strong: rgba(120, 184, 101, 0.45);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --poem-ink: #f8fafc;
+
+  /* Acentos nocturnos (#5c8251 + resplandor lunar + ojos miel) */
+  --accent-sage: #78b865;
+  --accent-sage-deep: #5c8251;
+  --accent-lunar: #dfd0ff;
+  --accent-honey: #f5b942;
+  --accent-rose: #f472b6;
+
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  --chip-active-bg: rgba(120, 184, 101, 0.2);
+  --shadow-card: 0 20px 50px rgba(2, 6, 23, 0.55);
+  --hero-glow: radial-gradient(circle at 75% 22%, rgba(167, 139, 250, 0.16), transparent 48%),
+               radial-gradient(circle at 18% 65%, rgba(92, 130, 81, 0.16), transparent 50%);
+}
+
+[data-theme="lluvia"] {
+  --bg-base: #08111c;
+  --bg-elevated: #0f1c2d;
+  --bg-alt: rgba(12, 24, 38, 0.62);
+  --glass-bg: rgba(15, 28, 44, 0.75);
+  --glass-bg-hover: rgba(21, 39, 60, 0.88);
+  --glass-border: rgba(125, 211, 252, 0.18);
+  --glass-border-strong: rgba(125, 211, 252, 0.48);
+
+  --text-primary: #ecfeff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --poem-ink: #f0f9ff;
+
+  --accent-sage: #7dd3fc;
+  --accent-sage-deep: #0284c7;
+  --accent-lunar: #bae6fd;
+  --accent-honey: #fbbf24;
+  --accent-rose: #c084fc;
+
+  --chip-bg: rgba(186, 230, 253, 0.06);
+  --chip-active-bg: rgba(125, 211, 252, 0.2);
+  --shadow-card: 0 20px 55px rgba(3, 10, 20, 0.62);
+  --hero-glow: radial-gradient(circle at 72% 20%, rgba(56, 189, 248, 0.15), transparent 50%),
+               radial-gradient(circle at 20% 70%, rgba(251, 191, 36, 0.1), transparent 48%);
+}
+
+[data-theme="pergamino"] {
+  --bg-base: #f7f2e7;
+  --bg-elevated: #efe7d6;
+  --bg-alt: rgba(236, 226, 208, 0.65);
+  --glass-bg: rgba(255, 252, 245, 0.84);
+  --glass-bg-hover: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(92, 130, 81, 0.22);
+  --glass-border-strong: rgba(92, 130, 81, 0.55);
+
+  --text-primary: #1e293b;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --poem-ink: #1c2431;
+
+  --accent-sage: #4a6f40;
+  --accent-sage-deep: #3d5d34;
+  --accent-lunar: #6d28d9;
+  --accent-honey: #b45309;
+  --accent-rose: #be185d;
+
+  --chip-bg: rgba(30, 41, 59, 0.06);
+  --chip-active-bg: rgba(92, 130, 81, 0.18);
+  --shadow-card: 0 18px 42px rgba(68, 53, 32, 0.12);
+  --hero-glow: radial-gradient(circle at 78% 18%, rgba(245, 158, 11, 0.16), transparent 48%),
+               radial-gradient(circle at 18% 65%, rgba(92, 130, 81, 0.14), transparent 50%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  background-color: var(--bg-base);
+  background-image: var(--hero-glow);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+#atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: min(1220px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Utilidades Tipográficas */
+.mono-tag,
+.mono-small,
+.mono-inline,
+.code-slash,
+.slash {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.mono-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.mono-small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.slash,
+.code-slash {
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+/* ============================================================================
+   CABECERA & NAVEGACIÓN
+   ============================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.brand-mark {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chip-active-bg);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--accent-sage);
+  letter-spacing: 0.06em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-sage);
+}
+
+.nav-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--accent-honey);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.theme-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  width: 32px;
+  height: 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.theme-btn.active {
+  background: var(--chip-active-bg);
+  color: var(--accent-sage);
+}
+
+.action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-chip:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--chip-active-bg);
+}
+
+.action-chip.accent {
+  border-color: var(--glass-border-strong);
+  color: var(--accent-sage);
+}
+
+.audio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-chip.playing .audio-dot {
+  background: var(--accent-sage);
+  box-shadow: 0 0 10px var(--accent-sage);
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.mobile-toggle span {
+  width: 18px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+/* ============================================================================
+   HERO SECTION
+   ============================================================================ */
+.hero-section {
+  padding: 4.2rem 0 3.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: var(--chip-active-bg);
+  border: 1px solid var(--glass-border-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-sage);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-sage);
+  box-shadow: 0 0 10px var(--accent-sage);
+}
+
+.location-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.1rem, 6vw, 5rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero-author-name {
+  margin: 0.65rem 0 1.2rem;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.hero-author-name .motto {
+  color: var(--accent-honey);
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+}
+
+.hero-lead {
+  margin: 0 0 1.8rem;
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.hero-lead strong {
+  color: var(--text-primary);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-sage-deep), var(--accent-sage));
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(92, 130, 81, 0.28);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-glass {
+  background: var(--chip-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.btn-glass:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--chip-active-bg);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--glass-border);
+  color: var(--accent-lunar);
+}
+
+.btn-ghost:hover {
+  background: var(--chip-bg);
+}
+
+/* Oráculo */
+.oracle-box {
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-strong);
+}
+
+.oracle-header p {
+  margin: 0.25rem 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.oracle-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.oracle-chip {
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oracle-chip:hover {
+  border-color: var(--accent-honey);
+  background: var(--chip-active-bg);
+  transform: translateY(-1px);
+}
+
+/* Tarjeta Derecha Hero */
+.portrait-card {
+  padding: 1.65rem;
+}
+
+.portrait-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-sage), var(--accent-lunar));
+  flex-shrink: 0;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--accent-lunar);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  place-items: center;
+}
+
+.portrait-meta h2 {
+  margin: 0.15rem 0 0.1rem;
+  font-size: 1.25rem;
+}
+
+.portrait-meta p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.quote-carousel {
+  margin: 1.25rem 0;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: var(--chip-bg);
+  border-left: 3px solid var(--accent-honey);
+}
+
+.quote-verse {
+  margin: 0 0 0.85rem;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--poem-ink);
+  white-space: pre-line;
+}
+
+.quote-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.quote-poem-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--accent-sage);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.quote-poem-link:hover {
+  text-decoration: underline;
+}
+
+.quote-nav {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.quote-nav button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.quote-nav button:hover {
+  border-color: var(--accent-sage);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0.65rem 0.4rem;
+  border-radius: 12px;
+  background: var(--chip-bg);
+}
+
+.stat-value {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-honey);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================================
+   SECCIONES GENERALES
+   ============================================================================ */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.section-head {
+  margin-bottom: 2.2rem;
+  max-width: 72ch;
+}
+
+.split-head {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0.35rem 0 0.65rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* ============================================================================
+   CONSTELACIONES TEMÁTICAS
+   ============================================================================ */
+.constellations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.constellation-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.constellation-card:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-3px);
+}
+
+.constellation-icon {
+  font-size: 1.45rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--chip-active-bg);
+  color: var(--accent-honey);
+  margin-bottom: 0.7rem;
+}
+
+.constellation-card h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.constellation-sub {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.constellation-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.constellation-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sample-pill {
+  padding: 0.26rem 0.58rem;
+  border-radius: 8px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sample-pill:hover {
+  border-color: var(--accent-sage);
+  color: var(--text-primary);
+}
+
+.constellation-btn {
+  width: 100%;
+  padding: 0.58rem 0.9rem;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--chip-active-bg);
+  color: var(--accent-sage);
+  font-weight: 600;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.constellation-btn:hover {
+  background: var(--accent-sage-deep);
+  color: #fff;
+}
+
+/* ============================================================================
+   CONTROLES DE ANTOLOGÍA Y TARJETAS DE POEMAS
+   ============================================================================ */
+.view-switcher {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.view-btn {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background: var(--chip-active-bg);
+  color: var(--accent-sage);
+}
+
+.active-filter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--chip-active-bg);
+  border: 1px solid var(--glass-border-strong);
+}
+
+.btn-small {
+  padding: 0.42rem 0.82rem;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-small:hover {
+  border-color: var(--accent-sage);
+  color: var(--accent-sage);
+}
+
+.catalog-controls {
+  padding: 1.35rem;
+  margin-bottom: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-sort-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.85rem;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.78rem 2.4rem 0.78rem 2.6rem;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+#search-input:focus,
+#sort-select:focus {
+  outline: none;
+  border-color: var(--accent-sage);
+}
+
+.clear-search {
+  position: absolute;
+  right: 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+#sort-select {
+  height: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cat-chip,
+.era-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cat-chip.active,
+.era-chip.active {
+  background: var(--chip-active-bg);
+  border-color: var(--glass-border-strong);
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.subfilters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.era-chips,
+.toggle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.CheckChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.CheckChip input {
+  accent-color: var(--accent-sage-deep);
+}
+
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.link-reset {
+  border: none;
+  background: none;
+  color: var(--accent-honey);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Grid de Tarjetas de Poemas */
+.poems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.poem-card {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.poem-card:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+  transform: translateY(-3px);
+}
+
+.poem-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.poem-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.poem-badges-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cat-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-lunar);
+}
+
+.mini-icon-badge {
+  font-size: 0.75rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  background: var(--chip-active-bg);
+  color: var(--accent-honey);
+}
+
+.adult-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(244, 114, 182, 0.16);
+  color: var(--accent-rose);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+.poem-card-title {
+  margin: 0.55rem 0 0.65rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.42rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.poem-card-excerpt {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poem-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.save-heart-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  border-radius: 8px;
+}
+
+.save-heart-btn.saved {
+  color: var(--accent-rose);
+}
+
+/* Vista Índice de Libro */
+.poems-book-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.book-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.book-row:hover {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-hover);
+}
+
+.book-row-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   SALA SONORA (JUKEBOX)
+   ============================================================================ */
+.music-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.music-pill-card {
+  text-align: left;
+  padding: 1.2rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.music-pill-card:hover {
+  border-color: var(--accent-honey);
+  transform: translateY(-2px);
+}
+
+.mp-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--accent-honey);
+  text-transform: uppercase;
+}
+
+.music-pill-card h3 {
+  margin: 0.35rem 0;
+  font-size: 1.02rem;
+}
+
+.music-pill-card p {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.mp-poem {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--accent-sage);
+  font-weight: 600;
+}
+
+.jukebox-stage {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.75rem;
+  padding: 1.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.jukebox-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #050811;
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.jukebox-media iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-poster-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.2rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.yt-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 22, 0.58), rgba(7, 11, 22, 0.88));
+}
+
+.yt-poster-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.yt-play-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-honey);
+  background: rgba(13, 19, 38, 0.82);
+  color: var(--accent-honey);
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease;
+}
+
+.yt-play-circle:hover {
+  transform: scale(1.08);
+}
+
+.jukebox-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.jukebox-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.jukebox-title {
+  margin: 0 0 0.25rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+}
+
+.jukebox-excerpt {
+  margin: 1rem 0 1.35rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  white-space: pre-line;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.jukebox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.tracks-strip {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.6rem;
+}
+
+.track-chip {
+  flex-shrink: 0;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.track-chip.active,
+.track-chip:hover {
+  border-color: var(--accent-sage);
+  background: var(--chip-active-bg);
+  color: var(--text-primary);
+}
+
+/* ============================================================================
+   ADN LITERARIO, LÉXICO Y LÍNEA DE TIEMPO
+   ============================================================================ */
+.dna-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.dna-card {
+  padding: 1.6rem;
+}
+
+.dna-card h3,
+.timeline-panel h3,
+.connect-card h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.75rem;
+}
+
+.dna-sub {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.lexicon-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.lex-word {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: "Lora", Georgia, serif;
+  transition: all 0.2s ease;
+}
+
+.lex-word:hover {
+  border-color: var(--accent-honey);
+  background: var(--chip-active-bg);
+  transform: translateY(-2px);
+}
+
+.lex-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-honey);
+  margin-left: 0.3rem;
+}
+
+.rituals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.rituals-list li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.ritual-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 8px;
+  background: var(--chip-active-bg);
+  color: var(--accent-sage);
+  text-align: center;
+  font-weight: 600;
+}
+
+.rituals-list p {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.timeline-panel {
+  padding: 1.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.1rem;
+}
+
+.tl-step {
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.tl-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--accent-honey);
+  font-weight: 600;
+}
+
+.tl-step h4 {
+  margin: 0.3rem 0 0.45rem;
+  font-size: 1.1rem;
+}
+
+.tl-step p {
+  margin: 0 0 0.8rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.tl-link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent-sage);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.influences-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.influence-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.influence-card h4 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.08rem;
+}
+
+.influence-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+   SECCIÓN SOBRE DON PEDRO & RINCÓN LITERARIO
+   ============================================================================ */
+.author-portfolio-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.95fr;
+  gap: 1.5rem;
+}
+
+.bio-card,
+.connect-card {
+  padding: 1.75rem;
+}
+
+.gomez-brand-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border-strong);
+  margin-bottom: 1.25rem;
+}
+
+.gd-monogram {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  background: linear-gradient(135deg, var(--accent-sage-deep), #2a3c58);
+  color: #f7e3ff;
+  box-shadow: 0 0 18px rgba(247, 227, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.gomez-brand-banner h3 {
+  margin: 0.1rem 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.gd-motto {
+  margin: 0;
+  font-family: "Lora", serif;
+  font-style: italic;
+  color: var(--accent-honey);
+  font-size: 0.9rem;
+}
+
+.bio-prose p {
+  margin: 0 0 0.95rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.inline-poem-btn {
+  border: none;
+  background: var(--chip-active-bg);
+  color: var(--accent-sage);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bio-helper-box {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  border: 1px dashed var(--glass-border-strong);
+}
+
+.bio-helper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+#suggested-bio-text {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  border: 1px solid var(--glass-border);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.social-card:hover {
+  border-color: var(--accent-sage);
+  background: var(--chip-active-bg);
+  transform: translateY(-2px);
+}
+
+.social-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.social-handle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.site-footer {
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-sage);
+}
+
+/* ============================================================================
+   MODAL LECTOR INMERSIVO
+   ============================================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.modal-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(860px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.95rem 1.35rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-badges,
+.reader-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tool-btn {
+  padding: 0.36rem 0.68rem;
+  border-radius: 9px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tool-btn:hover,
+.tool-btn.active {
+  border-color: var(--accent-sage);
+  color: var(--accent-sage);
+  background: var(--chip-active-bg);
+}
+
+.close-btn {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 2rem 2.4rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.poem-header-block {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.poem-display-title {
+  margin: 0 0 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.poem-timestamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.metrics-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.35rem;
+  border-radius: 12px;
+  background: var(--chip-active-bg);
+  border: 1px solid var(--glass-border-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.77rem;
+}
+
+.modal-music-box {
+  margin-bottom: 1.6rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--chip-bg);
+}
+
+.modal-music-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+}
+
+.modal-yt-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+}
+
+.poem-verses-stage {
+  --poem-size: 1.14rem;
+  font-family: "Lora", Georgia, serif;
+  font-size: var(--poem-size);
+  line-height: 1.85;
+  color: var(--poem-ink);
+}
+
+.poem-verses-stage.centered {
+  text-align: center;
+}
+
+.stanza {
+  margin: 0 0 1.45rem;
+}
+
+.verse-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.poem-verses-stage.centered .verse-line {
+  justify-content: center;
+}
+
+.syllable-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--accent-honey);
+  background: var(--chip-bg);
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.author-note-box {
+  margin-top: 1.8rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  border-left: 3px solid var(--accent-sage);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.reader-echoes {
+  margin-top: 1.8rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.echo-card {
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.echo-reply {
+  margin-top: 0.65rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent-honey);
+  color: var(--text-secondary);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.35rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.modal-footer-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.poem-stats-inline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.original-link {
+  font-size: 0.8rem;
+  color: var(--accent-sage);
+  text-decoration: none;
+}
+
+.original-link:hover {
+  text-decoration: underline;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 200;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   REPRODUCTOR DE AUDIO INTEGRADO (MODO SIN SERVIDOR / ANTI-ERROR 153)
+   ============================================================================ */
+.inline-audio-deck {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem 1.25rem;
+  background-size: cover;
+  background-position: center;
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+.inline-audio-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, rgba(7, 11, 22, 0.84), rgba(11, 18, 36, 0.94));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.inline-audio-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  height: 100%;
+}
+
+.deck-top {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.deck-cover {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.deck-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.deck-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.deck-status-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-honey);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq-bars span {
+  width: 3px;
+  height: 4px;
+  background: var(--accent-sage);
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+
+.eq-bars.playing span:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+.eq-bars.playing span:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+.eq-bars.playing span:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+.eq-bars.playing span:nth-child(4) { animation: eqBounce 0.62s infinite ease-in-out 0.1s; }
+
+@keyframes eqBounce {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+
+.deck-song-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-song-artist {
+  margin: 0.12rem 0 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-controls-box {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.deck-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.deck-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-honey);
+  color: #090d1a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.deck-seek {
+  flex: 1;
+  accent-color: var(--accent-sage);
+  cursor: pointer;
+  height: 5px;
+}
+
+.deck-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71rem;
+  color: #cbd5e1;
+  min-width: 72px;
+  text-align: right;
+}
+
+.deck-extra-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.deck-mini-btn {
+  padding: 0.28rem 0.62rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.deck-mini-btn:hover,
+.deck-mini-btn.active {
+  border-color: var(--accent-honey);
+  color: var(--accent-honey);
+}
+
+.yt-embed-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.yt-embed-wrapper iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  border: 0;
+}
+
+.yt-fallback-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(7, 11, 22, 0.92);
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.73rem;
+  color: #cbd5e1;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .jukebox-stage,
+  .dna-grid,
+  .author-portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .constellations-grid,
+  .poems-grid,
+  .influences-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .music-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .brand-badge,
+  #ambient-label {
+    display: none;
+  }
+
+  .constellations-grid,
+  .poems-grid,
+  .music-highlights,
+  .timeline-steps,
+  .influences-grid,
+  .links-grid,
+  .search-sort-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .book-row {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .modal-body {
+    padding: 1.35rem;
+  }
+
+  .rituals-list li {
+    grid-template-columns: 1fr;
+  }
+}
